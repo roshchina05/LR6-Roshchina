@@ -1,0 +1,52 @@
+entrypoint = "main_var4.py"
+modules = ["python-3.11"]
+
+[nix]
+channel = "stable-25_05"
+packages = [
+  "cairo",
+  "ffmpeg-full",
+  "freetype",
+  "ghostscript",
+  "glibcLocales",
+  "gobject-introspection",
+  "gtk3",
+  "pkg-config",
+  "qhull",
+  "tcl",
+  "tk",
+]
+
+[unitTest]
+language = "python3"
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix"]
+
+[deployment]
+run = ["python3", "main_var4.py"]
+deploymentTarget = "cloudrun"
+
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Run main_var4.py"
+
+[[workflows.workflow]]
+name = "Run main_var4.py"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main_var4.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[userenv]
+
+[userenv.shared]
+AP_MAC = "AA:BB:CC:DD:EE:FF"
+SSID = "OfficeNet_5G"
+Deauth_threshold = "3"
